@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RakshaPay — A simple single-page digital payment fraud awareness tool.">
+  <title>RakshaPay — Digital Payment Safety</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">R</span>
+        <span>
+          <strong>RakshaPay</strong>
+          <small>DIGITAL PAYMENT SAFETY</small>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="Page sections">
+        <a href="#scanner">Scanner</a>
+        <a href="#assistant">Assistant</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#emergency">Emergency</a>
+      </nav>
+      <a class="helpline-pill" href="tel:1930">Helpline: 1930</a>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">SIMPLE FRAUD AWARENESS</span>
+        <h1>Think before you tap, scan, or pay.</h1>
+        <p>Check suspicious messages for common scam signals, ask safety questions, test your awareness, and find emergency reporting steps — all in one simple page.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#scanner">Scan a message</a>
+          <a class="btn btn-secondary" href="#emergency">Emergency help (1930)</a>
+        </div>
+      </div>
+      <div class="hero-tip">
+        <span class="eyebrow">GOLDEN RULE</span>
+        <strong>Your UPI PIN is only for paying.</strong>
+        <p>You never need to enter a UPI PIN or scan a QR code to receive money.</p>
+      </div>
+    </section>
+
+    <section class="section" id="scanner">
+      <div class="section-head">
+        <span class="eyebrow">1. MESSAGE CHECK</span>
+        <h2>Scam Scanner</h2>
+        <p>Paste a suspicious SMS, WhatsApp message, or payment request. Everything runs locally in your browser.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <label class="field-label" for="scanInput">MESSAGE CONTENT</label>
+          <textarea id="scanInput" maxlength="4000" placeholder="Example: Your bank account will be blocked today. Click this link to update KYC..."></textarea>
+          <div class="input-meta">
+            <span id="scanCount">0 / 4,000</span>
+            <span>Do not enter real OTPs, PINs, or passwords.</span>
+          </div>
+          <button class="btn btn-primary btn-full" id="scanBtn" type="button">Analyse message</button>
+          <div class="sample-row">
+            <span>Try a sample:</span>
+            <button class="chip" type="button" data-sample="high">Fake KYC alert</button>
+            <button class="chip" type="button" data-sample="medium">Prize message</button>
+            <button class="chip" type="button" data-sample="low">Normal payment</button>
+          </div>
+        </div>
+
+        <div class="card result-card" id="scanResult">
+          <div class="empty-state">
+            <h3>Result will appear here</h3>
+            <p>Paste a message or pick a sample to see the risk level, warning signs, and recommended next steps.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="assistant">
+      <div class="section-head">
+        <span class="eyebrow">2. QUICK GUIDANCE</span>
+        <h2>Safety Assistant</h2>
+        <p>Ask a question about UPI, QR codes, OTPs, KYC messages, or fraud reporting.</p>
+      </div>
+
+      <div class="card chat-card">
+        <div class="chat-top">
+          <strong>RakshaPay Safety Guide</strong>
+          <button class="link-btn" id="clearChat" type="button">Clear chat</button>
+        </div>
+
+        <div class="chat-messages" id="chatMessages" aria-live="polite">
+          <div class="msg msg-bot">
+            <div class="msg-bubble">
+              <strong>Hello! I can help with digital payment safety.</strong>
+              <p>Ask about suspicious UPI requests, fake KYC links, OTP sharing, or what to do after a scam.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sample-row chat-suggestions">
+          <button class="chip" type="button" data-question="Someone asked me to share an OTP. What should I do?">OTP safety</button>
+          <button class="chip" type="button" data-question="Can I scan a QR code to receive money?">QR code safety</button>
+          <button class="chip" type="button" data-question="I got a message saying my account will be blocked unless I update KYC.">Fake KYC link</button>
+          <button class="chip" type="button" data-question="I lost money in an online scam. What should I do?">Report a fraud</button>
+        </div>
+
+        <form class="chat-form" id="chatForm">
+          <input id="chatInput" type="text" maxlength="1000" autocomplete="off" placeholder="Ask a payment safety question...">
+          <button class="btn btn-primary" type="submit">Ask</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="quiz">
+      <div class="section-head">
+        <span class="eyebrow">3. LEARN BY PRACTICE</span>
+        <h2>Spot the Scam Quiz</h2>
+        <p>Test your knowledge with 5 everyday digital payment scenarios.</p>
+      </div>
+
+      <div class="card quiz-card" id="quizArea"></div>
+    </section>
+
+    <section class="section" id="emergency">
+      <div class="section-head">
+        <span class="eyebrow">4. ACT QUICKLY</span>
+        <h2>Emergency Help</h2>
+        <p>If you suspect financial cyber fraud, take these steps immediately.</p>
+      </div>
+
+      <div class="emergency-banner">
+        <div>
+          <span class="eyebrow">INDIA NATIONAL CYBER FRAUD HELPLINE</span>
+          <strong>1930</strong>
+          <p>Call immediately if you have lost money to an online payment fraud.</p>
+        </div>
+        <div class="emergency-actions">
+          <a class="btn btn-light" href="tel:1930">Call 1930</a>
+          <a class="btn btn-outline-light" href="https://www.cybercrime.gov.in/" target="_blank" rel="noopener">cybercrime.gov.in</a>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card step-card">
+          <span class="step-num">01</span>
+          <h3>Contact your bank</h3>
+          <p>Call your bank using its official app, website, or the number on your card to report the transaction and secure your account.</p>
+        </div>
+        <div class="card step-card">
+          <span class="step-num">02</span>
+          <h3>Call 1930</h3>
+          <p>Report the financial cyber fraud promptly through India's national cyber fraud helpline.</p>
+        </div>
+        <div class="card step-card">
+          <span class="step-num">03</span>
+          <h3>Report online</h3>
+          <p>File a complaint on the official National Cyber Crime Reporting Portal and keep your reference number.</p>
+        </div>
+        <div class="card step-card">
+          <span class="step-num">04</span>
+          <h3>Save evidence</h3>
+          <p>Keep transaction IDs, dates, amounts, screenshots, and messages. Beware of anyone promising paid "recovery".</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>RakshaPay Simple — Awareness tool only, not a bank or official reporting agency.</span>
+      <a href="https://www.rbi.org.in/commonman/Upload/english/Content/PDFs/English%20BEAWARE.pdf#page=23" target="_blank" rel="noopener">RBI BE(A)WARE Booklet</a>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
